@@ -2,7 +2,10 @@ package gestorAutopartes.modelo;
 
 import java.io.Serial;
 import java.io.Serializable;
-
+/**
+ * Representa una pieza de automóvil en el inventario.
+ * Implementa {@link Serializable} para permitir persistencia en fichero binario.
+ */
 public class Pieza implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
@@ -16,7 +19,18 @@ public class Pieza implements Serializable {
     private double precio;
     private int stock;
 
-
+    /**
+     * Crea una nueva pieza con todos sus datos.
+     *
+     * @param id               identificador único (usar 0 si aún no está persistida)
+     * @param nombre           nombre descriptivo de la pieza
+     * @param referencia       código SKU único de la pieza
+     * @param marca            fabricante de la pieza
+     * @param modeloCompatible vehículo con el que es compatible
+     * @param stock            unidades disponibles en inventario
+     * @param categ            categoría de la pieza
+     * @param precio           precio de venta en euros
+     */
     public Pieza(int id, String nombre, String referencia, String marca, String modeloCompatible, int stock, Categoria categ, double precio) {
         this.id = id;
         this.nombre = nombre;

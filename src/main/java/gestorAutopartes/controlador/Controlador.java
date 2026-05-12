@@ -6,10 +6,22 @@ import gestorAutopartes.vistas.VistaPrincipal;
 
 import java.util.List;
 
-
+/**
+ * Controlador principal de la aplicación siguiendo el patrón MVC.
+ * Actúa como intermediario entre la vista (consola) y el modelo de datos,
+ * delegando todas las operaciones de persistencia a {@link IModelo}.
+ */
 public class Controlador {
     private IModelo modelo;
     private VistaPrincipal vistaPrincipal;
+
+
+    /**
+     * Crea el controlador con el modelo de persistencia indicado.
+     *
+     * @param modelo implementación de {@link IModelo} a utilizar
+     *               (puede ser {@code ModeloDB}, {@code ModeloFichero}, etc.)
+     */
     public Controlador(IModelo modelo) {
         this.modelo = modelo;
         this.vistaPrincipal = new VistaPrincipal(this);
