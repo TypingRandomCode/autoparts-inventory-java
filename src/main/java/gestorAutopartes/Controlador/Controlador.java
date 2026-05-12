@@ -4,6 +4,8 @@ import gestorAutopartes.Modelo.IModelo;
 import gestorAutopartes.Modelo.Categoria;
 import Vistas.VistaPrincipal;
 
+import java.util.List;
+
 
 public class Controlador {
     private IModelo modelo;
@@ -12,9 +14,12 @@ public class Controlador {
         this.modelo = modelo;
         this.vistaPrincipal = new VistaPrincipal(this);
     }
-    public void iniciar(){}
+    public void iniciar(){
+    }
 
-    public void onNavegar(String texto){}
+    public void onNavegar(String texto){
+
+    }
 
     public void onNuevaPiza(Pieza pieza){
         modelo.anyadirPieza(pieza);
@@ -28,11 +33,13 @@ public class Controlador {
         modelo.eliminarPieza(id);
     }
 
-    public void onBuscar(int texto){
-        //modelo.buscarPiezas(id);
+    public void onBuscar(String texto){
+        List<Pieza> busqueda = modelo.buscarPiezas(texto);
     }
 
-    public  void onFiltarCategoria(Categoria categ){}
+    public  void onFiltarCategoria(Categoria categ){
+        List<Pieza> busqueda = modelo.PiezaPorCateg(categ);
+    }
 
     public void onActualizarStock(int id, int stock){
         modelo.actualizarStock(id, stock);
@@ -43,6 +50,6 @@ public class Controlador {
     }
 
     private void actualizarInventario(){
-
+        List<Pieza> actualizar = modelo.leerTodo();
     }
 }
