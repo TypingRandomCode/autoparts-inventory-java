@@ -2,6 +2,7 @@ package Vistas;
 
 import gestorAutopartes.Controlador.Controlador;
 import Vistas.SideBar.SideBar;
+import gestorAutopartes.Vistas.ContentPanel.Inventario;
 
 import javax.swing.*;
 import java.awt.*;
