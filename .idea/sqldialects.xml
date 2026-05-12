@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/86714833-758b-4dc8-97dc-c85471455500/console.sql" dialect="Derby" />
+    <file url="PROJECT" dialect="Derby" />
+  </component>
+</project>
