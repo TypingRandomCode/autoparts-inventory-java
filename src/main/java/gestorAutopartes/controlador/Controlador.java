@@ -1,8 +1,8 @@
-package gestorAutopartes.Controlador;
-import gestorAutopartes.Modelo.Pieza;
-import gestorAutopartes.Modelo.IModelo;
-import gestorAutopartes.Modelo.Categoria;
-import Vistas.VistaPrincipal;
+package gestorAutopartes.controlador;
+import gestorAutopartes.modelo.Pieza;
+import gestorAutopartes.modelo.IModelo;
+import gestorAutopartes.modelo.Categoria;
+import gestorAutopartes.vistas.VistaPrincipal;
 
 import java.util.List;
 
@@ -15,37 +15,46 @@ public class Controlador {
         this.vistaPrincipal = new VistaPrincipal(this);
     }
     public void iniciar(){
-    }
-
-    public void onNavegar(String texto){
 
     }
 
-    public void onNuevaPiza(Pieza pieza){
+    public void navegar(String texto){
+
+    }
+
+    public void nuevaPiza(Pieza pieza){
         modelo.anyadirPieza(pieza);
     }
 
-    public void onEditar(int id, Pieza pieza){
+    public List<Pieza> leerTodo() {
+        return modelo.leerTodo();
+    }
+
+    public Pieza leerPieza(int id) {
+        return modelo.leerPieza(id);
+    }
+
+    public void editar(int id, Pieza pieza){
         modelo.actualizarPieza(id,pieza);
     }
 
-    public void onEliminar(int id){
+    public void eliminar(int id){
         modelo.eliminarPieza(id);
     }
 
-    public void onBuscar(String texto){
+    public void buscar(String texto){
         List<Pieza> busqueda = modelo.buscarPiezas(texto);
     }
 
-    public  void onFiltarCategoria(Categoria categ){
+    public  void filtarCategoria(Categoria categ){
         List<Pieza> busqueda = modelo.PiezaPorCateg(categ);
     }
 
-    public void onActualizarStock(int id, int stock){
+    public void atualizarStock(int id, int stock){
         modelo.actualizarStock(id, stock);
     }
 
-    public void onGuardar(){
+    public void guardar(){
         modelo.guardarDatos();
     }
 

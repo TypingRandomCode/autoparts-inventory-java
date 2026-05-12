@@ -1,4 +1,4 @@
-package gestorAutopartes.Modelo;
+package gestorAutopartes.modelo;
 
 public class Proveedor {
     private int id;

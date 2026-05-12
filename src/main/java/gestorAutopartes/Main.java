@@ -1,45 +1,30 @@
 package gestorAutopartes;
 
-import gestorAutopartes.Modelo.*;
-import Vistas.SideBar.SideBar;
+import gestorAutopartes.controlador.Controlador;
+import gestorAutopartes.modelo.*;
 
 import java.util.List;
 import java.util.Scanner;
 
-import javax.swing.*;
-
 public class Main {
     public static void main(String[] args) {
-        /*ModeloDB modelo = new ModeloDB();
-        SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Test SideBar");
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(800, 600);
-
-            SideBar sideBar = new SideBar();
-            frame.add(sideBar.getSidebar());
-
-            frame.setVisible(true);
-        });*/
-        IModelo modelo = new ModeloDB();
+        Controlador modelo = new Controlador(new ModeloDB());
         Scanner sc = new Scanner(System.in);
         int opcion = -1;
 
-        System.out.println("¡Conexión establecida con el modelo!");
-
         while (opcion != 0) {
-            System.out.println("\n=== MENÚ AUTOPARTES (CONSOLA) ===");
-            System.out.println("1. Leer listado de todas las piezas");
-            System.out.println("2. Consultar datos de una pieza (por ID)");
-            System.out.println("3. Guardar una pieza nueva");
-            System.out.println("4. Eliminar una pieza");
-            System.out.println("0. Guardar datos y Salir");
-            System.out.print("Elige una opción: ");
+            System.out.println("\nQué quieres hacer?");
+            System.out.println("1. Ver todas las piezas");
+            System.out.println("2. Buscar pieza por ID");
+            System.out.println("3. Añadir pieza");
+            System.out.println("4. Eliminar pieza");
+            System.out.println("0. Salir");
+            System.out.print("> ");
 
             try {
-                opcion = Integer.parseInt(sc.nextLine()); // Usamos parseInt para evitar el bug del salto de línea del Scanner
+                opcion = Integer.parseInt(sc.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println("Por favor, introduce un número válido.");
+                System.out.println("Eso no es un número.");
                 continue;
             }
 
@@ -47,75 +32,68 @@ public class Main {
                 case 1 -> {
                     List<Pieza> piezas = modelo.leerTodo();
                     if (piezas.isEmpty()) {
-                        System.out.println("El inventario está vacío.");
+                        System.out.println("No hay nada en el inventario.");
                     } else {
-                        System.out.println("\n--- LISTADO DE PIEZAS ---");
                         for (Pieza p : piezas) {
-                            System.out.println("[" + p.getId() + "] " + p.getNombre() + " | Ref: " + p.getReferencia() + " | Stock: " + p.getStock() + " | " + p.getPrecio() + "€");
+                            System.out.printf("[%d] %s | %s | stock: %d | %.2f€%n",
+                                    p.getId(), p.getNombre(), p.getReferencia(),
+                                    p.getStock(), p.getPrecio());
                         }
                     }
                 }
 
                 case 2 -> {
-                    System.out.print("Introduce el ID de la pieza a buscar: ");
-                    int idBuscar = Integer.parseInt(sc.nextLine());
-                    Pieza encontrada = modelo.leerPieza(idBuscar);
-                    if (encontrada != null) {
-                        System.out.println("Encontrada: " + encontrada.getNombre() + " - Marca: " + encontrada.getMarca() + " - Categoría: " + encontrada.getCateg());
+                    System.out.print("ID: ");
+                    Pieza p = modelo.leerPieza(Integer.parseInt(sc.nextLine()));
+                    if (p != null) {
+                        System.out.println(p.getNombre() + " - " + p.getMarca() + " (" + p.getCateg() + ")");
                     } else {
-                        System.out.println("No existe ninguna pieza con ese ID.");
+                        System.out.println("No existe.");
                     }
                 }
 
                 case 3 -> {
-                    System.out.println("\n--- NUEVA PIEZA ---");
                     System.out.print("Nombre: ");
                     String nombre = sc.nextLine();
-                    System.out.print("Referencia (SKU único): ");
+                    System.out.print("Referencia: ");
                     String ref = sc.nextLine();
                     System.out.print("Marca: ");
                     String marca = sc.nextLine();
-                    System.out.print("Modelo Compatible: ");
+                    System.out.print("Modelo compatible: ");
                     String modeloComp = sc.nextLine();
-                    System.out.print("Stock inicial: ");
+                    System.out.print("Stock: ");
                     int stock = Integer.parseInt(sc.nextLine());
                     System.out.print("Precio: ");
                     double precio = Double.parseDouble(sc.nextLine());
 
-                    System.out.println("\n--- Selecciona la Categoría ---");
-                    Categoria[] arrayCategorias = Categoria.values();
-                    for (int i = 0; i < arrayCategorias.length; i++) {
-                        System.out.println((i + 1) + ". " + arrayCategorias[i].name());
+                    Categoria[] cats = Categoria.values();
+                    for (int i = 0; i < cats.length; i++) {
+                        System.out.println((i + 1) + ". " + cats[i].name());
                     }
+                    System.out.print("Categoría: ");
+                    int catIdx = Integer.parseInt(sc.nextLine()) - 1;
 
-                    System.out.print("Elige el número de la categoría: ");
-                    int catOpcion = Integer.parseInt(sc.nextLine());
-                    Categoria categoriaSeleccionada;
+                    // si meten algo raro, AFTERMARKET y ya
+                    Categoria cat = (catIdx >= 0 && catIdx < cats.length)
+                            ? cats[catIdx]
+                            : Categoria.AFTERMARKET;
 
-                    if (catOpcion >= 1 && catOpcion <= arrayCategorias.length) {
-                        categoriaSeleccionada = arrayCategorias[catOpcion - 1];
-                    } else {
-                        System.out.println("Opción inválida. Se asignará AFTERMARKET por defecto.");
-                        categoriaSeleccionada = Categoria.AFTERMARKET;
-                    }
-
-                    Pieza nueva = new Pieza(0, nombre, ref, marca, modeloComp, stock, categoriaSeleccionada, precio);
-                    modelo.anyadirPieza(nueva);
-                    System.out.println("¡Pieza insertada correctamente en la categoría " + categoriaSeleccionada.name() + "!");
+                    modelo.nuevaPiza(new Pieza(0, nombre, ref, marca, modeloComp, stock, cat, precio));
+                    System.out.println("Pieza añadida.");
                 }
 
                 case 4 -> {
-                    System.out.print("Introduce el ID de la pieza a eliminar: ");
-                    int idEliminar = Integer.parseInt(sc.nextLine());
-                    modelo.eliminarPieza(idEliminar);
-                    System.out.println("Orden de eliminación enviada.");
+                    System.out.print("ID a eliminar: ");
+                    modelo.eliminar(Integer.parseInt(sc.nextLine()));
+                    System.out.println("Listo.");
                 }
 
-                case 0 -> System.out.println("Guardando datos y cerrando sistema...");
+                case 0 -> System.out.println("Hasta luego.");
 
                 default -> System.out.println("Opción no válida.");
             }
         }
+
         sc.close();
     }
 }

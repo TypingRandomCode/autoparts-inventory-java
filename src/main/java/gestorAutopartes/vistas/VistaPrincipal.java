@@ -1,8 +1,8 @@
-package Vistas;
+package gestorAutopartes.vistas;
 
-import gestorAutopartes.Controlador.Controlador;
+import gestorAutopartes.controlador.Controlador;
 import Vistas.SideBar.SideBar;
-import gestorAutopartes.Vistas.ContentPanel.Inventario;
+import gestorAutopartes.vistas.ContentPanel.Inventario;
 
 import javax.swing.*;
 import java.awt.*;

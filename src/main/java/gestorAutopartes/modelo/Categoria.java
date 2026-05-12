@@ -1,4 +1,4 @@
-package gestorAutopartes.Modelo;
+package gestorAutopartes.modelo;
 
 public enum Categoria {
     MOTOR, FRENOS, SUSPENSION, CARROCERIA,

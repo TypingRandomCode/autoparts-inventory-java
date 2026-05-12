@@ -1,4 +1,4 @@
-package gestorAutopartes.Modelo;
+package gestorAutopartes.modelo;
 
 import java.util.ArrayList;
 import java.util.List;
