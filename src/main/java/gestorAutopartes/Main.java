@@ -78,7 +78,7 @@ public class Main {
                             ? cats[catIdx]
                             : Categoria.AFTERMARKET;
 
-                    modelo.nuevaPiza(new Pieza(0, nombre, ref, marca, modeloComp, stock, cat, precio));
+                    modelo.nuevaPieza(new Pieza(0, nombre, ref, marca, modeloComp, stock, cat, precio));
                     System.out.println("Pieza añadida.");
                 }
 
@@ -88,7 +88,10 @@ public class Main {
                     System.out.println("Listo.");
                 }
 
-                case 0 -> System.out.println("Hasta luego.");
+                case 0 -> {
+                          modelo.guardar();
+                          System.out.println("Hasta luego.");
+                }
 
                 default -> System.out.println("Opción no válida.");
             }

@@ -74,9 +74,13 @@ public class ModeloFichero implements IModelo {
     @Override
     public List<Pieza> buscarPiezas(String texto) {
         String t = texto.toLowerCase().trim();
-        return piezas.stream().filter(pieza   -> pieza.getNombre().toLowerCase().trim().contains(t)
-                || pieza.getReferencia().toLowerCase().trim().contains(t)
-                || pieza.getMarca().toLowerCase().trim().contains(t)).collect(Collectors.toList());
+        return piezas.stream()
+                .filter(p -> p.getNombre().toLowerCase().contains(t)
+                        || p.getReferencia().toLowerCase().contains(t)
+                        || p.getMarca().toLowerCase().contains(t)
+                        || p.getModeloCompatible().toLowerCase().contains(t)
+                        || p.getCateg().name().toLowerCase().contains(t))
+                .collect(Collectors.toList());
     }
 
     @Override

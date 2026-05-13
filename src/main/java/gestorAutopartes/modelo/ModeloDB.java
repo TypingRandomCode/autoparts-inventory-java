@@ -170,7 +170,7 @@ public class ModeloDB implements IModelo{
 
     @Override
     public void actualizarStock(int id, int cantidad) {
-        String sql = "UPDATE piezas SET stock=stock+? WHERE id=?";
+        String sql = "UPDATE piezas SET stock=? WHERE id=?";
         try(PreparedStatement ps = conexion.prepareStatement(sql)){
             ps.setInt(1, cantidad);
             ps.setInt(2, id);

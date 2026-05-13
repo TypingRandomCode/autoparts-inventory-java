@@ -13,7 +13,6 @@ import java.util.List;
  */
 public class Controlador {
     private IModelo modelo;
-    private VistaPrincipal vistaPrincipal;
 
 
     /**
@@ -24,17 +23,9 @@ public class Controlador {
      */
     public Controlador(IModelo modelo) {
         this.modelo = modelo;
-        this.vistaPrincipal = new VistaPrincipal(this);
-    }
-    public void iniciar(){
-
     }
 
-    public void navegar(String texto){
-
-    }
-
-    public void nuevaPiza(Pieza pieza){
+    public void nuevaPieza(Pieza pieza){
         modelo.anyadirPieza(pieza);
     }
 
@@ -54,15 +45,15 @@ public class Controlador {
         modelo.eliminarPieza(id);
     }
 
-    public void buscar(String texto){
-        List<Pieza> busqueda = modelo.buscarPiezas(texto);
+    public List<Pieza> buscar(String texto){
+        return modelo.buscarPiezas(texto);
     }
 
-    public  void filtarCategoria(Categoria categ){
-        List<Pieza> busqueda = modelo.PiezaPorCateg(categ);
+    public  List<Pieza> filtrarCategoria(Categoria categ){
+        return modelo.PiezaPorCateg(categ);
     }
 
-    public void atualizarStock(int id, int stock){
+    public void actualizarStock(int id, int stock){
         modelo.actualizarStock(id, stock);
     }
 
@@ -70,7 +61,4 @@ public class Controlador {
         modelo.guardarDatos();
     }
 
-    private void actualizarInventario(){
-        List<Pieza> actualizar = modelo.leerTodo();
-    }
 }
