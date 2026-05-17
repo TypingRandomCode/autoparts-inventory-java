@@ -38,22 +38,26 @@ public class ModeloFichero implements IModelo {
     }
 
 
+    /** {@inheritDoc} */
     @Override
     public void anyadirPieza(Pieza pieza) {
         pieza.setId(nextId++);
         piezas.add(pieza);
     }
 
+    /** {@inheritDoc} */
     @Override
     public Pieza leerPieza(int id) {
         return piezas.stream().filter(p -> p.getId() == id).findFirst().orElse(null);
     }
 
+    /** {@inheritDoc} */
     @Override
     public List<Pieza> leerTodo() {
         return new ArrayList<>(piezas);
     }
 
+    /** {@inheritDoc} */
     @Override
     public void actualizarPieza(int id, Pieza pieza) {
         boolean encontrado = false;
@@ -66,11 +70,13 @@ public class ModeloFichero implements IModelo {
         }
     }
 
+    /** {@inheritDoc} */
     @Override
     public void eliminarPieza(int id) {
         piezas.removeIf(p -> p.getId() == id);
     }
 
+    /** {@inheritDoc} */
     @Override
     public List<Pieza> buscarPiezas(String texto) {
         String t = texto.toLowerCase().trim();
@@ -83,17 +89,20 @@ public class ModeloFichero implements IModelo {
                 .collect(Collectors.toList());
     }
 
+    /** {@inheritDoc} */
     @Override
     public List<Pieza> PiezaPorCateg(Categoria categ) {
         return piezas.stream().filter(pieza -> pieza.getCateg()==categ).collect(Collectors.toList());
     }
 
+    /** {@inheritDoc} */
     @Override
     public void actualizarStock(int id, int cantidad) {
         Pieza p = leerPieza(id);
         if (p != null) p.setStock(cantidad);
     }
 
+    /** {@inheritDoc} */
     @Override
     public void guardarDatos() {
         guardarFichero();

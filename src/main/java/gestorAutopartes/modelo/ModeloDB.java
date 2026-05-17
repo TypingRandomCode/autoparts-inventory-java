@@ -46,7 +46,7 @@ public class ModeloDB implements IModelo{
         }
     }
 
-
+    /** {@inheritDoc} */
     @Override
     public void anyadirPieza(Pieza pieza) {
         String sql = "INSERT INTO piezas (nombre, referencia, marca, modeloCompatible, categoria, precio, stock) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -70,6 +70,7 @@ public class ModeloDB implements IModelo{
 
     }
 
+    /** {@inheritDoc} */
     @Override
     public Pieza leerPieza(int id) {
         String sql = "SELECT * FROM piezas WHERE id = ?";
@@ -85,6 +86,7 @@ public class ModeloDB implements IModelo{
         return null;
     }
 
+    /** {@inheritDoc} */
     @Override
     public List<Pieza> leerTodo() {
         String sql = "SELECT * FROM piezas";
@@ -100,6 +102,7 @@ public class ModeloDB implements IModelo{
         return listaPiezas;
     }
 
+    /** {@inheritDoc} */
     @Override
     public void actualizarPieza(int id, Pieza pieza) {
         String sql = "UPDATE piezas SET nombre=?, referencia=?, marca=?, modeloCompatible=?, categoria=?, precio=?, stock=? WHERE id=?";
@@ -121,6 +124,7 @@ public class ModeloDB implements IModelo{
         }
     }
 
+    /** {@inheritDoc} */
     @Override
     public void eliminarPieza(int id) {
         String sql = "DELETE FROM piezas WHERE id = ?";
@@ -132,6 +136,7 @@ public class ModeloDB implements IModelo{
         }
     }
 
+    /** {@inheritDoc} */
     @Override
     public List<Pieza> buscarPiezas(String texto) {
         List<Pieza> listaPiezas = new ArrayList<>();
@@ -168,6 +173,7 @@ public class ModeloDB implements IModelo{
         return piezasCateg;
     }
 
+    /** {@inheritDoc} */
     @Override
     public void actualizarStock(int id, int cantidad) {
         String sql = "UPDATE piezas SET stock=? WHERE id=?";
@@ -180,6 +186,7 @@ public class ModeloDB implements IModelo{
         }
     }
 
+    /** {@inheritDoc} */
     @Override
     public void guardarDatos() {
         desconectar();
