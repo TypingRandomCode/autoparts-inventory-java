@@ -2,7 +2,6 @@ package gestorAutopartes.controlador;
 import gestorAutopartes.modelo.Pieza;
 import gestorAutopartes.modelo.IModelo;
 import gestorAutopartes.modelo.Categoria;
-import gestorAutopartes.vistas.VistaPrincipal;
 
 import java.util.List;
 
