@@ -2,76 +2,77 @@ package gestorAutopartes.modelo;
 
 import java.util.List;
 /**
- * Interfaz que define las operaciones de persistencia para el gestor de autopartes.
- * Cualquier implementación (fichero, base de datos, mock) debe cumplir este contrato.
+ * Interface defining the persistence contract for the auto parts inventory manager.
+ * Any storage implementation (file, database, mock) must fulfill this contract.
+ * @author David Espinal
  */
 public interface IModelo {
     /**
-     * Añade una nueva pieza al sistema de persistencia.
+     * Adds a new part to the persistence layer.
      *
-     * @param pieza objeto {@link Pieza} a guardar. El id puede ser 0,
-     *              la implementación asignará uno válido.
+     * @param pieza {@link Pieza} object to save. If the ID is 0,
+     *              the implementation will assign a valid one.
      */
      void anyadirPieza(Pieza pieza);
 
     /**
-     * Busca y devuelve una pieza por su identificador único.
+     * Finds and returns a part by its unique identifier.
      *
-     * @param id identificador de la pieza a buscar
-     * @return la {@link Pieza} encontrada, o {@code null} si no existe
+     * @param id identifier of the part to retrieve
+     * @return the matching {@link Pieza}, or {@code null} if not found
      */
      Pieza leerPieza(int id);
 
     /**
-     * Devuelve todas las piezas almacenadas.
+     * Returns all stored parts.
      *
-     * @return lista con todas las piezas; vacía si no hay ninguna
+     * @return list of all parts; empty if none exist
      */
      List<Pieza> leerTodo();
 
     /**
-     * Reemplaza los datos de una pieza existente.
+     * Replaces the data of an existing part.
      *
-     * @param id    identificador de la pieza a modificar
-     * @param pieza objeto con los nuevos datos
+     * @param id    identifier of the part to update
+     * @param pieza object containing the updated data
      */
      void actualizarPieza(int id, Pieza pieza);
 
     /**
-     * Elimina la pieza con el identificador dado.
+     * Deletes the part with the given identifier.
      *
-     * @param id identificador de la pieza a eliminar
+     * @param id identifier of the part to delete
      */
      void eliminarPieza(int id);
 
     /**
-     * Busca piezas cuyo nombre, referencia o marca contengan el texto indicado.
+     * Searches for parts whose name, SKU reference, brand, compatible model, or category
+     * contain the given text.
      *
-     * @param texto cadena a buscar (no distingue mayúsculas)
-     * @return lista de piezas que coinciden; vacía si no hay resultados
+     * @param texto search query (case-insensitive)
+     * @return list of matching parts; empty if no results are found
      */
      List<Pieza> buscarPiezas(String texto);
 
     /**
-     * Filtra las piezas por categoría.
+     * Filters parts by category.
      *
-     * @param categ categoría por la que filtrar
-     * @return lista de piezas de esa categoría
+     * @param categ category to filter by
+     * @return list of parts belonging to that category
      */
      List<Pieza> PiezaPorCateg(Categoria categ);
 
     /**
-     * Modifica el stock de una pieza sumando la cantidad indicada.
-     * Usa valores negativos para reducir stock.
+     * Updates the stock of a part to the given value.
      *
-     * @param id      identificador de la pieza
-     * @param cantidad cantidad a sumar (puede ser negativa)
+     * @param id       identifier of the part
+     * @param cantidad new total stock for the part (must be >= 0)
      */
      void actualizarStock(int id, int cantidad);
 
     /**
-     * Persiste los datos y libera los recursos (cierra conexión o fichero).
-     * Debe llamarse siempre antes de cerrar la aplicación.
+     * Persists data and releases resources (closes DB connection or writes file).
+     * Must always be called before closing the application.
      */
      void guardarDatos();
 }

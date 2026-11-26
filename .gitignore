@@ -4,14 +4,19 @@ target/
 !**/src/test/**/target/
 .kotlin
 
+### Local databases & runtime files ###
+autopartes/
+*.log
+*.dat
+*.sqlite
+
 ### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
+.idea/
 *.iws
 *.iml
 *.ipr
+*.eml
+*.userlibraries
 
 ### Eclipse ###
 .apt_generated

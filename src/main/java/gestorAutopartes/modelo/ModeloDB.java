@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Implementación de {@link IModelo} que persiste los datos en una base de datos
- * Apache Derby embebida. La base de datos se crea automáticamente en el
- * directorio del proyecto si no existe.
+ * {@link IModelo} implementation that persists data in an embedded
+ * Apache Derby database. The database is automatically created in the
+ * project directory if it does not exist.
  */
 public class ModeloDB implements IModelo{
     private static final String URL = "jdbc:derby:autopartes;create=true";
@@ -18,8 +18,8 @@ public class ModeloDB implements IModelo{
     }
 
     /**
-     * Crea la conexión con Derby e inicializa la tabla si no existe.
-     * Se llama automáticamente al instanciar la clase.
+     * Opens the connection with Derby and initializes the table if needed.
+     * Called automatically when instantiating this class.
      */
     private void conectar() {
         try {
@@ -32,8 +32,8 @@ public class ModeloDB implements IModelo{
         }
     }
     /**
-     * Cierra la conexión con la base de datos.
-     * Equivalente a {@link #guardarDatos()}.
+     * Closes the database connection.
+     * Equivalent to {@link #guardarDatos()}.
      */
     private void desconectar(){
         try{
@@ -60,9 +60,10 @@ public class ModeloDB implements IModelo{
         ps.setInt(7, pieza.getStock());
 
         ps.executeUpdate();
-        ResultSet rs = ps.getGeneratedKeys();
-        if(rs.next()) {
-            pieza.setId(rs.getInt(1));
+        try (ResultSet rs = ps.getGeneratedKeys()) {
+            if (rs.next()) {
+                pieza.setId(rs.getInt(1));
+            }
         }
     } catch (SQLException e) {
         System.err.println("Error al insertar el pieza: " + e.getMessage());
@@ -76,9 +77,10 @@ public class ModeloDB implements IModelo{
         String sql = "SELECT * FROM piezas WHERE id = ?";
         try(PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setInt(1,id);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                return ormPieza(rs);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return ormPieza(rs);
+                }
             }
         } catch (SQLException e) {
             System.err.println("Error al leer el pieza: " + e.getMessage());
@@ -140,18 +142,19 @@ public class ModeloDB implements IModelo{
     @Override
     public List<Pieza> buscarPiezas(String texto) {
         List<Pieza> listaPiezas = new ArrayList<>();
-        String sql = "SELECT * FROM piezas WHERE nombre LIKE ? OR  referencia LIKE ? OR marca LIKE ?  OR modeloCompatible LIKE ? OR categoria LIKE ?";
+        String sql = "SELECT * FROM piezas WHERE UPPER(nombre) LIKE ? OR  UPPER(referencia) LIKE ? OR UPPER(marca) LIKE ?  OR UPPER(modeloCompatible) LIKE ? OR UPPER(categoria) LIKE ?";
         String busquedaSQL = "%" + texto + "%";
+        busquedaSQL = busquedaSQL.toUpperCase();
         try(PreparedStatement ps = conexion.prepareStatement(sql)){
             ps.setString(1, busquedaSQL);
             ps.setString(2, busquedaSQL);
             ps.setString(3, busquedaSQL);
             ps.setString(4, busquedaSQL);
             ps.setString(5, busquedaSQL);
-            ResultSet rs = ps.executeQuery();
-
-            while (rs.next()) {
-                listaPiezas.add(ormPieza(rs));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    listaPiezas.add(ormPieza(rs));
+                }
             }
         } catch (SQLException e) {
             System.err.println("Error al buscar el pieza: " + e.getMessage());
@@ -165,8 +168,9 @@ public class ModeloDB implements IModelo{
         String sql = "SELECT * FROM piezas WHERE categoria = ?";
         try(PreparedStatement ps = conexion.prepareStatement(sql)){
             ps.setString(1, categ.name());
-            ResultSet rs = ps.executeQuery();
-            while(rs.next()) piezasCateg.add(ormPieza(rs));
+            try (ResultSet rs = ps.executeQuery()) {
+                while(rs.next()) piezasCateg.add(ormPieza(rs));
+            }
         } catch(SQLException e){
             System.err.println("Error al filtrar por categoría: " + e.getMessage());
         }
@@ -193,12 +197,12 @@ public class ModeloDB implements IModelo{
     }
 
     /**
-     * Convierte una fila del {@link ResultSet} en un objeto {@link Pieza}.
-     * Centraliza el mapeo ORM para evitar duplicación de código.
+     * Maps a {@link ResultSet} row to a {@link Pieza} object.
+     * Centralizes ORM mapping to avoid code duplication.
      *
-     * @param rs ResultSet posicionado en la fila a leer
-     * @return objeto {@link Pieza} con los datos de esa fila
-     * @throws SQLException si alguna columna no existe o hay error de lectura
+     * @param rs ResultSet positioned at the row to read
+     * @return {@link Pieza} populated with the row's data
+     * @throws SQLException if a column is missing or a read error occurs
      */
     private Pieza ormPieza(ResultSet rs) throws SQLException {
         return new Pieza(
@@ -214,10 +218,10 @@ public class ModeloDB implements IModelo{
     }
 
     /**
-     * Crea la tabla {@code piezas} si no existe todavía.
-     * Si ya existe (SQLState {@code X0Y32}), no hace nada.
+     * Creates the {@code piezas} table if it does not exist yet.
+     * If it already exists (SQLState {@code X0Y32}), does nothing.
      *
-     * @throws SQLException si ocurre un error distinto a tabla ya existente
+     * @throws SQLException if an error other than table-already-exists occurs
      */
     private void inicializarBD() throws SQLException {
         String sql = "CREATE TABLE piezas (" +

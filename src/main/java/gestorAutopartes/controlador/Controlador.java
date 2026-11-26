@@ -6,19 +6,19 @@ import gestorAutopartes.modelo.Categoria;
 import java.util.List;
 
 /**
- * Controlador principal de la aplicación siguiendo el patrón MVC.
- * Actúa como intermediario entre la vista (consola) y el modelo de datos,
- * delegando todas las operaciones de persistencia a {@link IModelo}.
+ * Main application controller following the MVC pattern.
+ * Acts as an intermediary between the views (Swing/CLI) and the data model,
+ * delegating all persistence operations to {@link IModelo}.
  */
 public class Controlador {
     private IModelo modelo;
 
 
     /**
-     * Crea el controlador con el modelo de persistencia indicado.
+     * Creates the controller with the specified persistence model.
      *
-     * @param modelo implementación de {@link IModelo} a utilizar
-     *               (puede ser {@code ModeloDB}, {@code ModeloFichero}, etc.)
+     * @param modelo {@link IModelo} implementation to use
+     *               (e.g., {@code ModeloDB}, {@code ModeloFichero}, {@code ModeloMockUp})
      */
     public Controlador(IModelo modelo) {
         this.modelo = modelo;

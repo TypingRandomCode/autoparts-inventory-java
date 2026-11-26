@@ -1,8 +1,8 @@
 package gestorAutopartes.modelo;
 
 /**
- * Categorías disponibles para clasificar las piezas del inventario.
- * Cada valor representa una familia funcional dentro del vehículo.
+ * Available categories used to classify inventory parts.
+ * Each value represents a functional vehicle system.
  */
 public enum Categoria {
     MOTOR, FRENOS, SUSPENSION, CARROCERIA,
